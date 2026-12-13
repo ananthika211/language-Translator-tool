@@ -1,0 +1,6 @@
+{
+  "name": "LinguaFlow – Smart Language Translator",
+  "description": "AI-powered smart language translator supporting 55+ languages with tone adaptation, grammar correction, pronunciation guides, and voice translation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

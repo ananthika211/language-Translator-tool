@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft ambient purple-blue atmospheric field */
+.ambient-hero-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 75% 15%, rgba(99, 102, 241, 0.14), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 20% 25%, rgba(59, 130, 246, 0.11), transparent 60%),
+    radial-gradient(ellipse 50% 50% at 85% 80%, rgba(139, 92, 246, 0.10), transparent 60%);
+}
+
+.dark .ambient-hero-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 75% 15%, rgba(99, 102, 241, 0.22), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 20% 25%, rgba(37, 99, 235, 0.18), transparent 60%),
+    radial-gradient(ellipse 50% 50% at 85% 80%, rgba(124, 58, 237, 0.16), transparent 60%);
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.dark .glass-surface {
+  background: rgba(17, 24, 39, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.loading-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.14), transparent);
+  animation: shimmerSlide 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
